@@ -1,16 +1,8 @@
 const mongoose = require("mongoose");
-
-//Take URI from local host
-const MONGO_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/Login-tut";
-
-//connect to mongodb
-mongoose.connect(MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-})
+const connect = mongoose.connect("mongodb://localhost:27017/Login-tut");
 
 //check database connection
-.then(() => {
+connect.then(() => {
   console.log("Database connected successfully");
 })
 .catch(() => {
